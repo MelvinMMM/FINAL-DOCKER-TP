@@ -1,0 +1,15 @@
+FROM php:8.2-fpm
+LABEL description="php"
+COPY --from=composer:2.11.3 /usr/bin/composer /usr/bin/composer
+
+COPY . .
+COPY --from=assets /app/public/build ./public/build 
+
+RUN composer install \
+    php artisan key:generate \
+    php artisan migrate:fresh --seed
+
+EXPOSE 80
+EXPOSE 9999
+
+USER node

@@ -1,53 +1,54 @@
 services:
-    nginx1:
-        image: nginx
-        volumes:
-            - ./public:/var/www/html/public
-        ports:
-            - "9999:80"
-        environment:
-            - NGINX_HOST=foobar1.com
-            - NGINX_PORT=80
+  nginx1:
+    image: nginx
+    volumes:
+      - ./public:/var/www/html/public
+    ports:
+      - "9999:80"
+    environment:
+      - NGINX_HOST=foobar1.com
+      - NGINX_PORT=80
 
-    nginx2:
-        image: nginx
-        volumes:
-            - ./public:/var/www/html/public
-        ports:
-            - "9998:80"
-        environment:
-            - NGINX_HOST=foobar2.com
-            - NGINX_PORT=80
+  nginx2:
+    image: nginx
+    volumes:
+      - ./public:/var/www/html/public
+    ports:
+      - "9998:80"
+    environment:
+      - NGINX_HOST=foobar2.com
+      - NGINX_PORT=80
 
-    php1:
-        image: php:8.2-fpm
-        container_name: php_1
-        volumes:
-            - .:/var/www/html
-        build:
-            context: .
-            dockerfile: Dockerfile
+  php1:
+    image: php:8.2-fpm
+    container_name: php_1
+    volumes:
+      - .:/var/www/html
+    # build:
+    #   context: .
+    #   dockerfile: Dockerfile
 
-    php2:
-        image: php:8.2-fpm
-        container_name: php_2
-        volumes:
-            - .:/var/www/html
-        build:
-            context: .
-            dockerfile: Dockerfile
-    db:
-        image: mysql:8.0
-        container_name: mysql
-        environment:
-            MYSQL_USER: user
-            MYSQL_DATABASE: db
-            MYSQL_PASSWORD: password
-            MYSQL_ROOT_PASSWORD: rootpassword
-        ports:
-            - "3307:3306"
-        volumes:
-            - db_data:/var/lib/mysql
+  php2:
+    image: php:8.2-fpm
+    container_name: php_2
+    volumes:
+      - .:/var/www/html
+    # build:
+    #   context: .
+    #   dockerfile: Dockerfile
+  db:
+    image: mysql:8.0
+    container_name: mysql
+    environment:
+      MYSQL_USER: user
+      MYSQL_DATABASE: db
+      MYSQL_PASSWORD: password
+      MYSQL_ROOT_PASSWORD: rootpassword
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
 
-        depends_on:
-            - db_data
+volumes:
+  db_data:
+

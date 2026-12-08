@@ -1,5 +1,5 @@
 FROM node:20-bookworm-slim
-LABEL description="front"
+LABEL description="node"
 WORKDIR /app
 
 COPY package*.json ./

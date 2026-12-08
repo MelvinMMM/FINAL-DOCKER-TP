@@ -63,6 +63,11 @@ services:
       - DB_DATABASE=db
       - DB_USERNAME=user
       - DB_PASSWORD=password
+      - MAIL_MAILER=smtp
+      - MAIL_HOST=mailpit
+      - MAIL_PORT=1025
+      - MAIL_USERNAME=null
+      - MAIL_PASSWORD=null
 
   php2:
     build:
@@ -87,6 +92,11 @@ services:
       - DB_DATABASE=db
       - DB_USERNAME=user
       - DB_PASSWORD=password
+      - MAIL_MAILER=smtp
+      - MAIL_HOST=mailpit
+      - MAIL_PORT=1025
+      - MAIL_USERNAME=null
+      - MAIL_PASSWORD=null
 
   db:
     image: mysql:8.0
@@ -105,6 +115,14 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+    networks:
+      - app-network
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: mailpit
+    ports:
+      - "9925:8025"
+      - "1025:1025"
     networks:
       - app-network
 

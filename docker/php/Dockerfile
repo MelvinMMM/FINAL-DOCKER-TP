@@ -3,15 +3,18 @@ LABEL description="php"
 WORKDIR /var/www/html
 
 COPY --from=composer:2.11.3 /usr/bin/composer /usr/bin/composer
-COPY . .
-# COPY --from=assets /app/public/build ./public/build 
+COPY src/ .
+COPY docker/php/entrypoint.sh usr/local/bin/entrypoint.sh
 
+RUN chmod +x /usr/local/bin/entrypoint.sh
 # RUN docker-php-ext-install pdo_mysql mbstring xml bcmath zip intl
 # COPY . .
 # ^ TO-DO: Installer les extensions (--> voir https://hub.docker.com/_/php)
+RUN composer install \
+    && ([ -f .env ] || cp .env.example .env) \
+    && php artisan key:generate
 
-RUN composer install
-ENTRYPOINT [ "entrypoint.sh" ]
+ENTRYPOINT [ "/usr/local/bin/entrypoint.sh" ]
+CMD ["php-fpm"]
 
-# EXPOSE 80
-# EXPOSE 9999
+EXPOSE 80

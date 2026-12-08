@@ -1,12 +1,4 @@
 services:
-  node:
-    build:
-      context: ./src
-      dockerfile: ../docker/node/Dockerfile
-    volumes:
-      - app_public:/app/public/build
-    restart: "no"
-
   nginx1:
     image: nginx:1.31-alpine
     volumes:
@@ -16,8 +8,6 @@ services:
     ports:
       - "9999:80"
     depends_on:
-      node:
-        condition: service_completed_successfully
       php1:
         condition: service_started
     networks:
@@ -32,8 +22,6 @@ services:
     ports:
       - "9998:80"
     depends_on:
-      node:
-        condition: service_completed_successfully
       php2:
         condition: service_started
     networks:
@@ -47,14 +35,13 @@ services:
     volumes:
       - app_public:/var/www/html/public/build
     depends_on:
-      node:
-        condition: service_completed_successfully
       db:
         condition: service_healthy
     networks:
       - app-network
     environment:
       - APP_SERVER_NAME=Serveur 1
+      - SESSION_COOKIE=laravel_session_1
       - RUN_MIGRATIONS=true
 
   php2:
@@ -65,14 +52,13 @@ services:
     volumes:
       - app_public:/var/www/html/public/build
     depends_on:
-      node:
-        condition: service_completed_successfully
       db:
         condition: service_healthy
     networks:
       - app-network
     environment:
       - APP_SERVER_NAME=Serveur 2
+      - SESSION_COOKIE=laravel_session_2
 
   db:
     image: mysql:8.0

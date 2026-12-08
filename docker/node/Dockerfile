@@ -1,7 +1,9 @@
-FROM node:26-alpine AS assets
+FROM node:26-alpine
 LABEL description="front"
 WORKDIR /app
+
 COPY package*.json ./
 RUN npm ci
+
 COPY . .
-RUN npm run build
+CMD ["npm", "run", "build"]

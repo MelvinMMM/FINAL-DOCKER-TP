@@ -31,7 +31,7 @@ RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm
 WORKDIR /var/www/html
 
 # Intégration de la configuration PHP-FPM
-COPY conf/php-fpm/www.conf /usr/local/etc/php-fpm.d/www.conf
+COPY src/conf/php-fpm/www.conf /usr/local/etc/php-fpm/www.conf
 
 # Port interne de PHP-FPM
 EXPOSE 9000

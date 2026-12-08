@@ -57,6 +57,12 @@ services:
       - APP_SERVER_NAME=Serveur 1
       - SESSION_COOKIE=laravel_session_1
       - RUN_MIGRATIONS=true
+      - DB_CONNECTION=mysql
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_DATABASE=db
+      - DB_USERNAME=user
+      - DB_PASSWORD=password
 
   php2:
     build:
@@ -75,6 +81,12 @@ services:
     environment:
       - APP_SERVER_NAME=Serveur 2
       - SESSION_COOKIE=laravel_session_2
+      - DB_CONNECTION=mysql
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_DATABASE=db
+      - DB_USERNAME=user
+      - DB_PASSWORD=password
 
   db:
     image: mysql:8.0
@@ -89,11 +101,7 @@ services:
     volumes:
       - db_data:/var/lib/mysql
     healthcheck:
-      test:
-        [
-          "CMD-SHELL",
-          "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent",
-        ]
+      test: [ "CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent" ]
       interval: 5s
       timeout: 5s
       retries: 10

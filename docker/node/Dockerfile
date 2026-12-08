@@ -1,6 +1,6 @@
 FROM node:26-alpine
 LABEL description="front"
-WORKDIR /app
+WORKDIR /src/app
 
 COPY package*.json ./
 RUN npm ci

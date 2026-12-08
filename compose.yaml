@@ -1,25 +1,13 @@
 services:
-  node:
-    build:
-      context: ./src
-      dockerfile: ../docker/node/Dockerfile
-    volumes:
-      - app_public:/app/public/build
-    restart: "no"
-
   nginx1:
     image: nginx:1.31-alpine
     volumes:
+      - ./src/public:/var/www/html/public
       - app_public:/var/www/html/public/build
       - ./docker/config/site1.conf:/etc/nginx/conf.d/default.conf:ro
     ports:
       - "9999:80"
-    # environment:
-    #   - NGINX_HOST=foobar1.com
-    #   - NGINX_PORT=80
     depends_on:
-      node:
-        condition: service_completed_successfully
       php1:
         condition: service_started
     networks:
@@ -28,16 +16,12 @@ services:
   nginx2:
     image: nginx:1.31-alpine
     volumes:
+      - ./src/public:/var/www/html/public
       - app_public:/var/www/html/public/build
       - ./docker/config/site2.conf:/etc/nginx/conf.d/default.conf:ro
     ports:
       - "9998:80"
-    # environment:
-    #   - NGINX_HOST=foobar2.com
-    #   - NGINX_PORT=80
     depends_on:
-      node:
-        condition: service_completed_successfully
       php2:
         condition: service_started
     networks:
@@ -51,14 +35,14 @@ services:
     volumes:
       - app_public:/var/www/html/public/build
     depends_on:
-      node:
-        condition: service_completed_successfully
       db:
         condition: service_healthy
     networks:
       - app-network
     environment:
-      - SERVER_NAME=Serveur 1
+      - APP_SERVER_NAME=Serveur 1
+      - SESSION_COOKIE=laravel_session_1
+      - RUN_MIGRATIONS=true
 
   php2:
     build:
@@ -68,14 +52,13 @@ services:
     volumes:
       - app_public:/var/www/html/public/build
     depends_on:
-      node:
-        condition: service_completed_successfully
       db:
         condition: service_healthy
     networks:
       - app-network
     environment:
-      - SERVER_NAME=Serveur 2
+      - APP_SERVER_NAME=Serveur 2
+      - SESSION_COOKIE=laravel_session_2
 
   db:
     image: mysql:8.0
@@ -90,7 +73,11 @@ services:
     volumes:
       - db_data:/var/lib/mysql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      test:
+        [
+          "CMD-SHELL",
+          "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent",
+        ]
       interval: 5s
       timeout: 5s
       retries: 10

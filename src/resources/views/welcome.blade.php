@@ -22,7 +22,7 @@
     <body class="bg-[#FDFDFC] dark:bg-[#0a0a0a] text-[#1b1b18] flex p-6 lg:p-8 items-center lg:justify-center min-h-screen flex-col">
         <div class="w-full lg:max-w-4xl max-w-[335px] mb-4 text-center">
             <span class="inline-block px-4 py-1 text-sm font-semibold rounded-sm border border-[#19140035] dark:border-[#3E3E3A] bg-white dark:bg-[#161615] text-[#1b1b18] dark:text-[#EDEDEC]">
-                {{ getenv('SERVER_NAME') ?: 'Serveur' }}
+                {{ getenv('APP_SERVER_NAME') ?: 'Serveur' }}
             </span>
         </div>
         <header class="w-full lg:max-w-4xl max-w-[335px] text-sm mb-6 not-has-[nav]:hidden">
